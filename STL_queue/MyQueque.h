@@ -27,7 +27,11 @@ namespace myQueue {
 		Queue() {
 			head = current = nullptr;
 		}
-		~Queue() { ... }//реалізація
+		~Queue() { 
+			while (!isEmpty()) {
+				pop_front();
+			}
+		}
 
 		bool isEmpty()const { 
 			return head == nullptr || current == nullptr;
@@ -47,8 +51,30 @@ namespace myQueue {
 				current = element;
 			}
 		}
-		void pop_front() { ... }//реалізація
+		void pop_front() { 
+			if (!isEmpty()) {
+				if (head == current) {
+					delete head;
+					head = current = nullptr;
+				}
+				else {
+					head = head->next;
+					delete head->prev;
+					head->prev = nullptr;
+				}
+			}
+		}
 
-		void show()const { ... }//реалізація
+		void show()const { 
+			if (isEmpty()) cout << "Queue is empty\n";
+			else {
+				Node<U>* p = head;
+				while (p != nullptr) {
+					cout << p->info << " ";
+					p = p->next;
+				}
+				cout << endl;
+			}
+		}
 	};
 }
