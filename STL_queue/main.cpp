@@ -5,6 +5,7 @@
 #include <queue>
 #include <ctime>
 #include "MyPriorityQueue.h"
+#include "Person.h"
 
 int main() {
 	std::srand(std::time(0));
@@ -56,23 +57,39 @@ int main() {
 	//	player.pop();
 	//}
 
-	myQueue::PriorityQueue<int> numbs;
-	
-	numbs.push_back(2);
-	numbs.push_back(6);
-	numbs.push_back(8);
-	numbs.push_back(1);
-	numbs.push_back(9);
-	numbs.push_back(4);
+	//myQueue::PriorityQueue<int> numbs;
+	//
+	//numbs.push_back(2);
+	//numbs.push_back(6);
+	//numbs.push_back(8);
+	//numbs.push_back(1);
+	//numbs.push_back(9);
+	//numbs.push_back(4);
 
-	numbs.show();
+	//numbs.show();
 
-	cout << "_____________________________\n\n";
+	//cout << "_____________________________\n\n";
 
-	while (!numbs.isEmpty()) {
-		numbs.show();
-		cout << "first : " << numbs.first() << endl;
-		numbs.pop_front();
+	//while (!numbs.isEmpty()) {
+	//	numbs.show();
+	//	cout << "first : " << numbs.first() << endl;
+	//	numbs.pop_front();
+	//}
+
+	std::priority_queue<Person> hospital;
+
+	hospital.push(Person("Olena"));
+	hospital.push(Person("Victor", true));
+	hospital.push(Person("Nastya"));
+	hospital.push(Person("Oleh", true, false, true));
+	hospital.push(Person("Iryna", false, true, false));
+
+	// oleh, victor, iryna, olena, nastya
+
+	while (!hospital.empty()) {
+		hospital.top().show();
+		cout << endl;
+		hospital.pop();
 	}
 
 }

@@ -28,3 +28,8 @@ void Person::show() const
         (isPreghant ? "preghant, " : " ") <<
         (isDisabled ? "disabled." : " ") << std::endl;
 }
+
+bool Person::operator<(const Person& right) const&
+{
+    return (isVeteran + isPreghant + isDisabled) < (right.isVeteran + right.isPreghant + right.isDisabled);
+}

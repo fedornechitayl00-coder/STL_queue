@@ -17,5 +17,6 @@ public:
 	std::string getName()const;
 
 	void show()const;
+	bool operator<(const Person& right)const&;
 };
 
